@@ -96,3 +96,58 @@ simulation of the Oxygen hosting platform. It therefore isn't compatible with a 
 deployed to Netlify.
 
 Instead, use the [Netlify CLI](https://docs.netlify.com/cli/get-started/) (e.g. `netlify serve`).
+
+### Notes App (Flask)
+
+A minimal Flask notes application with SQLite, CRUD, templates, tests, and Docker support.
+
+## Quickstart
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+export FLASK_APP=wsgi:app
+flask --app wsgi:app init-db
+python wsgi.py
+```
+
+Visit `http://localhost:8000`
+
+## Run tests
+
+```bash
+pytest -q
+```
+
+## Docker
+
+```bash
+docker build -t notes-app .
+docker run --rm -p 8000:8000 notes-app
+```
+
+## Makefile
+
+```bash
+make install
+make init-db
+make run
+make test
+```
+
+## Project layout
+
+```
+app/
+  __init__.py
+  db.py
+  routes.py
+  schema.sql
+  templates/
+    base.html
+    index.html
+    detail.html
+wsgi.py
+requirements.txt
+```

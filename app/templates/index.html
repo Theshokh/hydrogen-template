@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}All Notes{% endblock %}
+{% block content %}
+  <section>
+    <form action="{{ url_for('notes.create') }}" method="post">
+      <label for="title">Title</label>
+      <input id="title" name="title" required />
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="4"></textarea>
+      <button type="submit">Add Note</button>
+    </form>
+  </section>
+
+  <hr />
+
+  <section>
+    {% if notes|length == 0 %}
+      <p class="muted">No notes yet.</p>
+    {% endif %}
+    {% for note in notes %}
+      <article class="note">
+        <header>
+          <h3><a href="{{ url_for('notes.detail', note_id=note['id']) }}">{{ note['title'] }}</a></h3>
+          <p class="muted">Created {{ note['created_at'] }} · Updated {{ note['updated_at'] }}</p>
+        </header>
+        {% if note['content'] %}
+          <p>{{ note['content'] }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
+
