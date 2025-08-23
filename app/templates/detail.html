@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ note['title'] }}{% endblock %}
+{% block content %}
+  <article class="note">
+    <header>
+      <h3>{{ note['title'] }}</h3>
+      <p class="muted">Created {{ note['created_at'] }} · Updated {{ note['updated_at'] }}</p>
+    </header>
+    {% if note['content'] %}
+      <p>{{ note['content'] }}</p>
+    {% endif %}
+  </article>
+
+  <section>
+    <h4>Edit</h4>
+    <form action="{{ url_for('notes.update', note_id=note['id']) }}" method="post">
+      <label for="title">Title</label>
+      <input id="title" name="title" value="{{ note['title'] }}" required />
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="6">{{ note['content'] }}</textarea>
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <section>
+    <form action="{{ url_for('notes.delete', note_id=note['id']) }}" method="post" onsubmit="return confirm('Delete this note?');">
+      <button type="submit" style="--pico-background-color:#dc2626">Delete</button>
+    </form>
+  </section>
+{% endblock %}
+
